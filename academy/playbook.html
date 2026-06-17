@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06 Practitioner Playbook · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>06 · Practitioner Playbook</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/ea_patterns_guardrails_grc.md">ARB Checklist (source)</a>
+      <a href="../docs/enterprise_modernization_program_gaps.md">15 missed areas</a>
+    </nav>
+    <div class="foot">Living guide · v1.0 · progress saved locally</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>06 Practitioner Playbook</b></div>
+      <div class="eyebrow">Module 06 · Readiness &amp; coaching</div>
+      <h2 style="margin-top:6px">Practitioner Playbook</h2>
+      <p class="lead">The capstone: run this before you start. Your checkbox state is saved in this browser, so you can return to it on a real engagement.</p>
+
+      <h2>Before-you-start readiness checklist</h2>
+      <p>If you can't tick most of these, you're not ready to start delivery — you're ready to do more discovery.</p>
+      <div class="progress-wrap" data-progress-for="readiness">
+        <b>Readiness</b> — <span data-progress-label>0 / 0</span>
+        <div class="progress-bar"><div></div></div>
+      </div>
+      <ul class="checklist" data-store="readiness">
+        <li data-id="outcome"><input type="checkbox" /><div class="ck-body"><b>Business outcome is named</b><span>You can state the outcome and KPI this initiative moves — not "modernize" but "cut loan time-to-market 40%."</span></div></li>
+        <li data-id="capability"><input type="checkbox" /><div class="ck-body"><b>Capability mapped</b><span>The work traces to a business capability and a strategic objective (not just an application).</span></div></li>
+        <li data-id="sponsor"><input type="checkbox" /><div class="ck-body"><b>Executive sponsor &amp; funding secured</b><span>Named sponsor; product-style funding, not project-and-done.</span></div></li>
+        <li data-id="inventory"><input type="checkbox" /><div class="ck-body"><b>Portfolio inventory exists</b><span>You know the apps, owners, dependencies, and data stores in scope.</span></div></li>
+        <li data-id="assessments"><input type="checkbox" /><div class="ck-body"><b>Four assessments done</b><span>Business criticality, technical debt, cloud readiness, AI readiness — the inputs an 8R decision requires.</span></div></li>
+        <li data-id="rstrategy"><input type="checkbox" /><div class="ck-body"><b>8R strategy chosen &amp; justified</b><span>Each in-scope app has one strategy with drivers and rejected alternatives.</span></div></li>
+        <li data-id="targetarch"><input type="checkbox" /><div class="ck-body"><b>Target architecture conforms to the reference</b><span>Components map to approved platforms/services; deviations are logged as exceptions.</span></div></li>
+        <li data-id="landingzone"><input type="checkbox" /><div class="ck-body"><b>Landing zone is ready</b><span>Identity, network, security, observability, FinOps, governance baseline in place before app moves.</span></div></li>
+        <li data-id="data"><input type="checkbox" /><div class="ck-body"><b>Data strategy is first-class</b><span>Classification, lineage, migration approach defined — not "data last."</span></div></li>
+        <li data-id="security"><input type="checkbox" /><div class="ck-body"><b>Threat model &amp; Zero Trust controls</b><span>Least privilege, secrets management, encryption, runtime security applied.</span></div></li>
+        <li data-id="waves"><input type="checkbox" /><div class="ck-body"><b>Migration waves &amp; rollback</b><span>Dependency-aware waves; every cutover has a tested rollback.</span></div></li>
+        <li data-id="ops"><input type="checkbox" /><div class="ck-body"><b>Day-2 operating model defined</b><span>SRE, FinOps, and continuous compliance owners identified before go-live.</span></div></li>
+        <li data-id="finops"><input type="checkbox" /><div class="ck-body"><b>Cost model &amp; tagging</b><span>Chargeback/showback and mandatory labels so spend is allocatable.</span></div></li>
+        <li data-id="adoption"><input type="checkbox" /><div class="ck-body"><b>Change &amp; adoption plan</b><span>Stakeholder map, comms, training, adoption metrics — the #1 failure cause if missing.</span></div></li>
+        <li data-id="ai"><input type="checkbox" /><div class="ck-body"><b>AI governance (if AI in scope)</b><span>Approved models, RAG grounding, prompt logging, human review, model-risk assessment.</span></div></li>
+        <li data-id="traceability"><input type="checkbox" /><div class="ck-body"><b>Traceability wired</b><span>Strategy→outcome lineage captured so value can be proven later.</span></div></li>
+      </ul>
+
+      <h2>The ARB approval checklist</h2>
+      <p>What an Architecture Review Board verifies before approving any initiative.</p>
+      <div class="grid cols-2">
+        <div class="card"><div class="kicker">Strategy</div><p>☐ Business case approved ☐ 8R path defined</p></div>
+        <div class="card"><div class="kicker">Architecture</div><p>☐ Target architecture approved ☐ Reference-architecture compliance</p></div>
+        <div class="card"><div class="kicker">Security</div><p>☐ Threat model complete ☐ Zero Trust controls applied</p></div>
+        <div class="card"><div class="kicker">Data</div><p>☐ Migration strategy approved ☐ Governance controls defined</p></div>
+        <div class="card"><div class="kicker">Platform</div><p>☐ Landing zone ready ☐ Guardrails defined</p></div>
+        <div class="card"><div class="kicker">Operations</div><p>☐ SRE model defined ☐ Observability ready</p></div>
+        <div class="card"><div class="kicker">FinOps</div><p>☐ Cost model approved ☐ Chargeback defined</p></div>
+        <div class="card"><div class="kicker">AI</div><p>☐ AI governance applied ☐ Model risk assessed</p></div>
+      </div>
+
+      <h2>Failure modes — recognize them early</h2>
+      <table>
+        <tr><th>Smell</th><th>What it really is</th><th>Correct</th></tr>
+        <tr><td>"We just need to move to the cloud fast"</td><td>Lift-and-shift; debt preserved</td><td>Rationalize first</td></tr>
+        <tr><td>"We'll do data after the apps"</td><td>Data-last anti-pattern</td><td>Data-first strategy</td></tr>
+        <tr><td>"Everyone will adopt it because it's better"</td><td>No change management</td><td>Stakeholder + training plan</td></tr>
+        <tr><td>"We'll figure out cost later"</td><td>No FinOps; cost explosion</td><td>Tagging + chargeback from day one</td></tr>
+        <tr><td>"Let's start with microservices"</td><td>Premature decomposition</td><td>Modular monolith first</td></tr>
+        <tr><td>"The project ends at cutover"</td><td>No operating model</td><td>Day-2 SRE/FinOps/governance</td></tr>
+      </table>
+
+      <h2>Coaching prompts</h2>
+      <p>Questions to ask the people you're coaching — they surface gaps faster than any document review.</p>
+      <ul class="kbd-list">
+        <li>• What business outcome and KPI does this move?</li>
+        <li>• Which capability does this serve, and which objective does that capability ladder to?</li>
+        <li>• Which rung of the maturity arc are we on — and moving to?</li>
+        <li>• What's the 8R call for each app, and what did we reject?</li>
+        <li>• Where does each component sit in the reference architecture?</li>
+        <li>• Which guardrail prevents the mistake we're most likely to make here?</li>
+        <li>• What's the rollback plan, and has it been tested?</li>
+        <li>• Who owns this on day 2?</li>
+        <li>• How will we prove the value six months from now?</li>
+        <li>• If AI is involved — how is it grounded, governed, and reviewed?</li>
+      </ul>
+
+      <div class="callout key"><div class="label">Graduation</div>You can now start an engagement from outcome to operating model, refer teammates to the exact source they need, and coach others through the same readiness bar. Keep this guide open during real work — it's meant to be living.</div>
+
+      <div class="pager"><a href="agentic.html">← 05 Agentic Operating Model</a><a class="next" href="index.html">Back to Home →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

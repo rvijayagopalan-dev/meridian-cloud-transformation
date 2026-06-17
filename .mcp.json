@@ -1,0 +1,54 @@
+{
+  "mcpServers": {
+    "knowledge-graph": {
+      "type": "http",
+      "url": "https://REPLACE-ME.example.com/mcp/graph",
+      "headers": {
+        "Authorization": "Bearer ${KG_TOKEN}"
+      }
+    },
+    "vector-store": {
+      "type": "http",
+      "url": "https://REPLACE-ME.example.com/mcp/vector",
+      "headers": {
+        "Authorization": "Bearer ${VECTOR_TOKEN}"
+      }
+    },
+    "terraform": {
+      "command": "npx",
+      "args": ["-y", "@hashicorp/terraform-mcp-server"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}"
+      }
+    },
+    "gcp": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcp-mcp-server"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "${GOOGLE_CLOUD_PROJECT}",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}"
+      }
+    },
+    "bigquery-finops": {
+      "type": "http",
+      "url": "https://REPLACE-ME.example.com/mcp/bigquery",
+      "headers": {
+        "Authorization": "Bearer ${BQ_TOKEN}"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "ticketing": {
+      "type": "http",
+      "url": "https://REPLACE-ME.example.com/mcp/jira",
+      "headers": {
+        "Authorization": "Bearer ${JIRA_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>03 Architecture · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>03 · Architecture</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/ea_gcp_reference_architecture.md">Reference Architecture</a>
+      <a href="../docs/ea_gcp_platform_architecture_matrix.md">Platform Matrix</a>
+      <a href="../docs/ea_framework_alignment.md">Framework Alignment</a>
+    </nav>
+    <div class="foot">Living guide · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>03 Architecture</b></div>
+      <div class="eyebrow">Module 03 · Reference architecture &amp; design</div>
+      <h2 style="margin-top:6px">Architecture</h2>
+      <p class="lead">Design to a standard, not from scratch. The enterprise reference architecture is a set of platforms with approved service mappings — your job is to conform, and to justify any deviation as an exception.</p>
+
+      <h3>The 10-layer reference architecture (on GCP)</h3>
+      <table>
+        <tr><th>Layer / Platform</th><th>Primary outcome</th><th>Representative GCP services</th></tr>
+        <tr><td>Cloud Foundation</td><td>Secure landing zone</td><td>Org, Folders, Projects, IAM, KMS</td></tr>
+        <tr><td>Network</td><td>Connectivity</td><td>Shared VPC, PSC, Interconnect, Cloud Armor</td></tr>
+        <tr><td>Security</td><td>Zero Trust</td><td>IAM, KMS, Secret Manager, SCC, Org Policies</td></tr>
+        <tr><td>Application</td><td>Digital services</td><td>GKE, Cloud Run, Compute Engine, Functions</td></tr>
+        <tr><td>Data</td><td>Analytics &amp; products</td><td>Pub/Sub, Dataflow, BigQuery, Dataplex, Looker</td></tr>
+        <tr><td>AI</td><td>Intelligence</td><td>Vertex AI, Gemini, Vector Search</td></tr>
+        <tr><td>Integration</td><td>Connectivity</td><td>Apigee, Pub/Sub, Eventarc</td></tr>
+        <tr><td>Observability</td><td>Reliability</td><td>Cloud Monitoring, Logging, Trace</td></tr>
+        <tr><td>FinOps</td><td>Cost optimization</td><td>Billing export → BigQuery → Looker</td></tr>
+        <tr><td><b>Enterprise Control Plane</b></td><td>Governance</td><td>Identity, policy, compliance, data/AI governance, EA standards</td></tr>
+      </table>
+      <div class="callout key"><div class="label">Mental model</div>Seven delivery platforms (Network, Security, Compute, Storage, Data, FinOps, AI) sit under one unifying <b>Enterprise Control Plane</b>. Everything you design plugs into both.</div>
+
+      <h3>End-to-end flow</h3>
+      <div class="arc">
+        <span>Users / Channels</span><i>→</i><span>API GW / LB</span><i>→</i><span>App Platform (GKE/Cloud Run)</span><i>→</i><span>Data (Pub/Sub→Dataflow→BigQuery)</span><i>→</i><span>AI (Vertex/Gemini/RAG)</span><i>→</i><span class="end">Insights &amp; Decisions</span>
+      </div>
+
+      <h3>The 6 platform-architect competencies</h3>
+      <p>What separates a senior cloud architect from a platform architect — the depth areas worth investing in.</p>
+      <div class="grid cols-3">
+        <div class="card"><h3 style="margin-top:0">Deep GKE</h3><p>Multi-cluster fleets, service mesh, platform engineering, IDP.</p></div>
+        <div class="card"><h3 style="margin-top:0">Networking</h3><p>Shared VPC, Private Service Connect, Interconnect, Zero Trust.</p></div>
+        <div class="card"><h3 style="margin-top:0">GitOps / IDP</h3><p>Argo CD, Backstage, golden paths, self-service.</p></div>
+        <div class="card"><h3 style="margin-top:0">Security automation</h3><p>Workload Identity, OPA/Gatekeeper, org policies.</p></div>
+        <div class="card"><h3 style="margin-top:0">FinOps</h3><p>Chargeback, unit economics, rightsizing.</p></div>
+        <div class="card"><h3 style="margin-top:0">Vertex AI</h3><p>RAG, vector search, agent platform, AI governance.</p></div>
+      </div>
+
+      <h3>EA-framework alignment</h3>
+      <p>The reference architecture and the agent operating model are mapped to the three dominant EA frameworks, so the work is defensible to any architecture board.</p>
+      <table>
+        <tr><th>Framework</th><th>How the program maps</th></tr>
+        <tr><td><b>TOGAF</b></td><td>Full ADM — Vision → Business → Data &amp; Application → Technology → Migration → Governance → Change — with Requirements Management at the center and an Architecture Repository.</td></tr>
+        <tr><td><b>Zachman</b></td><td>All six interrogatives (Why/Who/How/What/When/Where) across the contextual → physical perspectives.</td></tr>
+        <tr><td><b>DoDAF</b></td><td>All eight viewpoints (AV, CV, OV, PV, DIV, StdV, SV, SvcV).</td></tr>
+      </table>
+      <div class="callout note"><div class="label">Why this matters to a practitioner</div>When an ARB asks "where's your data architecture / standards ownership / requirements traceability?", you can point to a specific owner. Gaps that all three frameworks flag are exactly the ones programs forget.</div>
+
+      <h3>Decisions are recorded as ADRs</h3>
+      <p>Every significant choice (compute platform, integration style, data model, AI model) becomes an Architecture Decision Record with context, alternatives, consequences, risks, and approval. You'll work with these in Module 04.</p>
+
+      <div class="callout tip"><div class="label">What you should now be able to do</div>Map any solution component to a reference-architecture layer and an approved service, explain the Control Plane's role, and locate your design in TOGAF/Zachman/DoDAF terms.</div>
+
+      <div class="pager"><a href="methodology.html">← 02 Methodology</a><a class="next" href="governance.html">04 Governance &amp; Risk →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

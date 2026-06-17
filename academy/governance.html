@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04 Governance &amp; Risk · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>04 · Governance &amp; Risk</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/ea_adrs.md">ADR Catalog (50)</a>
+      <a href="../docs/ea_patterns_guardrails_grc.md">Patterns &amp; Guardrails</a>
+      <a href="../docs/ea_okrs_kpis_metrics.md">OKRs / KPIs</a>
+    </nav>
+    <div class="foot">Living guide · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>04 Governance &amp; Risk</b></div>
+      <div class="eyebrow">Module 04 · GRC, patterns &amp; value</div>
+      <h2 style="margin-top:6px">Governance &amp; Risk</h2>
+      <p class="lead">This is what separates a successful program from a failed cloud migration. Patterns to reach for, anti-patterns to avoid, guardrails that prevent mistakes, and the KPIs that prove value.</p>
+
+      <h3>Patterns to reach for</h3>
+      <div class="grid cols-2">
+        <div class="card"><h3 style="margin-top:0">Strangler Fig</h3><p>Incrementally replace a monolith behind an API gateway — lower risk, faster delivery. Best for banking, healthcare, retail, insurance.</p></div>
+        <div class="card"><h3 style="margin-top:0">Domain Decomposition</h3><p>Break a monolith into business domains for autonomy and clear ownership.</p></div>
+        <div class="card"><h3 style="margin-top:0">API-First</h3><p>Expose capabilities through APIs for reuse and partner enablement.</p></div>
+        <div class="card"><h3 style="margin-top:0">Event-Driven</h3><p>Pub/Sub over point-to-point for scalability and resilience.</p></div>
+      </div>
+
+      <h3>Anti-patterns to avoid</h3>
+      <table>
+        <tr><th>Anti-pattern</th><th>Consequence</th><th>Mitigation</th></tr>
+        <tr><td>Lift-and-shift everything</td><td>Higher cost, debt preserved, no agility</td><td>Rationalize first (8R)</td></tr>
+        <tr><td>Big-bang migration</td><td>Outages, rollback failures</td><td>Migration waves</td></tr>
+        <tr><td>Technology-led transformation</td><td>Complex platforms, poor adoption</td><td>Capability-driven</td></tr>
+        <tr><td>Microservices everywhere</td><td>Operational complexity</td><td>Start with modular monoliths</td></tr>
+        <tr><td>Cloud without governance</td><td>Security risk, cost explosion</td><td>Landing zones + guardrails</td></tr>
+        <tr><td>Data migration last</td><td>Delays, cutover failures</td><td>Data-first strategy</td></tr>
+        <tr><td>No operating model</td><td>Platform degradation</td><td>Platform engineering operating model</td></tr>
+      </table>
+
+      <h3>Guardrails (preventive controls)</h3>
+      <div class="grid cols-2">
+        <div class="card"><div class="kicker">Architecture</div><p>API-first · event-driven preferred · no direct DB-to-DB · approved models only</p></div>
+        <div class="card"><div class="kicker">Security</div><p>Least privilege · MFA mandatory · no hardcoded secrets · encryption mandatory · Zero Trust</p></div>
+        <div class="card"><div class="kicker">Platform</div><p>Approved templates only · IaC only · policy-as-code · centralized logging</p></div>
+        <div class="card"><div class="kicker">Data &amp; AI</div><p>Mandatory classification · PII encryption · lineage tracked · prompts logged · human review of AI outputs</p></div>
+      </div>
+
+      <h3>The control matrix</h3>
+      <p>Three control types working together — know which you're applying.</p>
+      <table>
+        <tr><th>Domain</th><th>Preventive</th><th>Detective</th><th>Corrective</th></tr>
+        <tr><td>Security</td><td>IAM</td><td>Audit logs</td><td>Incident response</td></tr>
+        <tr><td>Platform</td><td>Policy</td><td>Monitoring</td><td>Auto-scaling</td></tr>
+        <tr><td>Data</td><td>Quality rules</td><td>Profiling</td><td>Data repair</td></tr>
+        <tr><td>AI</td><td>Model approval</td><td>AI observability</td><td>Human review</td></tr>
+        <tr><td>FinOps</td><td>Budget policies</td><td>Cost dashboards</td><td>Rightsizing</td></tr>
+      </table>
+
+      <h3>ADRs — the decision record</h3>
+      <p>The program produces 50–500+ ADRs. The most executive-reviewed: modernization strategy, cloud strategy, landing zone, compute platform, Kubernetes, Zero Trust, lakehouse, data mesh, IaC, cost allocation, AI model strategy, RAG, agent architecture, and architecture governance.</p>
+      <div class="callout note"><div class="label">ADR meta-model</div>ID · Title · Status (Proposed/Approved/Superseded) · Context · Decision · Alternatives · Consequences · Risks · Controls · Owner · Approval date.</div>
+
+      <h3>Risk framework</h3>
+      <table>
+        <tr><th>Category</th><th>Top risks</th><th>Controls</th></tr>
+        <tr><td>Strategic</td><td>Wrong strategy, exec misalignment, budget overrun</td><td>Steering committee, business-case reviews</td></tr>
+        <tr><td>Architecture</td><td>Overengineering, lock-in, scalability</td><td>ARB, reference architectures</td></tr>
+        <tr><td>Security</td><td>Breach, IAM misconfig, compliance failure</td><td>IAM reviews, scanning, continuous compliance</td></tr>
+        <tr><td>Data</td><td>Loss, poor quality, lineage gaps</td><td>Backup, governance, metadata</td></tr>
+        <tr><td>AI</td><td>Hallucination, prompt leakage, bias</td><td>RAG, guardrails, human approval, eval framework</td></tr>
+      </table>
+
+      <h3>Proving value — OKRs &amp; the TMO scorecard</h3>
+      <p>Value isn't activity. Roll execution KPIs up to a Transformation Management Office scorecard across 12 domains.</p>
+      <table>
+        <tr><th>Domain</th><th>Executive KPI</th><th>Typical target</th></tr>
+        <tr><td>App Modernization</td><td>% portfolio modernized</td><td>&gt;80%</td></tr>
+        <tr><td>DevSecOps</td><td>Deployment frequency / lead time</td><td>Daily / &lt;24h</td></tr>
+        <tr><td>Observability</td><td>MTTR</td><td>&lt;30 min</td></tr>
+        <tr><td>FinOps</td><td>Cost optimization</td><td>25%</td></tr>
+        <tr><td>Data</td><td>Data quality score</td><td>&gt;95%</td></tr>
+        <tr><td>AI</td><td>RAG accuracy / hallucination rate</td><td>&gt;90% / &lt;5%</td></tr>
+        <tr><td>Governance</td><td>Policy compliance / critical findings</td><td>&gt;95% / 0</td></tr>
+      </table>
+
+      <div class="callout tip"><div class="label">What you should now be able to do</div>Name the anti-pattern a project is drifting toward, cite the guardrail that prevents it, classify a control as preventive/detective/corrective, and tie a deliverable to a scorecard KPI.</div>
+
+      <div class="pager"><a href="architecture.html">← 03 Architecture</a><a class="next" href="agentic.html">05 Agentic Operating Model →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

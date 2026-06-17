@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01 Foundations · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>01 · Foundations</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/Enterprise_Application_Modernization_Proposal.md">Program Proposal</a>
+      <a href="../docs/enterprise_modernization_program_gaps.md">Commonly-missed areas</a>
+    </nav>
+    <div class="foot">Living guide · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>01 Foundations</b></div>
+      <div class="eyebrow">Module 01 · Strategy &amp; mental models</div>
+      <h2 style="margin-top:6px">Foundations</h2>
+      <p class="lead">Before any tool or cloud is chosen, get the framing right. The most common reason programs fail is not technology — it's starting application-first instead of business-capability-first.</p>
+
+      <div class="callout warn">
+        <div class="label">The trap</div>
+        "We need Kubernetes / we're moving to the cloud" is a <b>technology-led transformation</b> — an anti-pattern. Start from business capabilities and outcomes; let those justify the technology.
+      </div>
+
+      <h3>1 · Seven transformation principles</h3>
+      <p>Every decision in the program is tested against these. Learn them as a checklist you can recite.</p>
+      <table>
+        <tr><th>Principle</th><th>What it means in practice</th></tr>
+        <tr><td><b>Business Driven</b></td><td>Technology decisions must support a business outcome — name the outcome first.</td></tr>
+        <tr><td><b>Cloud Smart</b></td><td>Adopt cloud on business value, not a "cloud-first" mandate.</td></tr>
+        <tr><td><b>Platform First</b></td><td>Reusable enterprise platforms over project-specific solutions.</td></tr>
+        <tr><td><b>Security by Design</b></td><td>Zero Trust and compliance embedded in every solution, not bolted on.</td></tr>
+        <tr><td><b>Data as a Product</b></td><td>Data is a governed, owned, reusable asset with consumers and SLAs.</td></tr>
+        <tr><td><b>AI Ready</b></td><td>Every initiative is evaluated for AI enablement opportunities.</td></tr>
+        <tr><td><b>Automation First</b></td><td>Everything possible is automated — DevSecOps, IaC, GitOps, policy-as-code.</td></tr>
+      </table>
+
+      <h3>2 · The maturity arc</h3>
+      <p>This is the spine of the whole program. Know where the organization sits today and what the next rung is.</p>
+      <div class="arc">
+        <span>Legacy Estate</span><i>→</i><span>Cloud Adoption</span><i>→</i><span>Cloud-Native</span><i>→</i><span>Platform Engineering</span><i>→</i><span>Data-Driven</span><i>→</i><span>AI-Native</span><i>→</i><span class="end">Autonomous Enterprise</span>
+      </div>
+      <div class="callout note"><div class="label">Coach's question</div>Ask the team: "Which rung are we actually on, and which rung is this project moving us to?" If the answer is "we're lifting-and-shifting to look modern," the arc isn't advancing.</div>
+
+      <h3>3 · Fifteen integrated workstreams</h3>
+      <p>A real program is not one team migrating apps — it's 15 coordinated workstreams. Recognize which ones a project touches.</p>
+      <div class="tags">
+        <span class="t">WS1 Strategy &amp; Vision</span><span class="t">WS2 Business Architecture</span><span class="t">WS3 Portfolio Assessment</span>
+        <span class="t">WS4 Rationalization (8R)</span><span class="t">WS5 Architecture</span><span class="t">WS6 Platform Engineering</span>
+        <span class="t">WS7 Cloud Foundation</span><span class="t">WS8 Data Modernization</span><span class="t">WS9 Integration</span>
+        <span class="t">WS10 Security</span><span class="t">WS11 AI Readiness &amp; Platform</span><span class="t">WS12 Organization</span>
+        <span class="t">WS13 Change &amp; Adoption</span><span class="t">WS14 FinOps &amp; Value</span><span class="t">WS15 Knowledge &amp; Traceability</span>
+      </div>
+      <div class="callout key"><div class="label">Highest-value, most-skipped</div>WS2 (Business Architecture), WS13 (Change &amp; Adoption), and WS15 (Traceability) are where programs quietly fail. Change management is the <b>#1 cause of failure</b> — it's people, not technology.</div>
+
+      <h3>4 · The layered platform model</h3>
+      <p>The future state is not "apps on a cloud." It is <b>10 interconnected platforms</b> unified by an Enterprise Control Plane. You'll meet these again in Module 03.</p>
+      <div class="grid cols-2">
+        <div class="card"><h3 style="margin-top:0">Delivery platforms</h3><p>Network · Security · Compute · Storage · Data · Integration · AI · Observability</p></div>
+        <div class="card"><h3 style="margin-top:0">Cross-cutting</h3><p>FinOps Platform + the <b>Enterprise Control Plane</b> (governance, compliance, risk, traceability, knowledge).</p></div>
+      </div>
+
+      <h3>5 · Traceability — the connective tissue</h3>
+      <p>The capability that turns "a pile of projects" into a governable enterprise: an unbroken lineage from strategy to outcome.</p>
+      <div class="arc">
+        <span>Strategy</span><i>→</i><span>Objective</span><i>→</i><span>Capability</span><i>→</i><span>Application</span><i>→</i><span>API</span><i>→</i><span>Data/AI Asset</span><i>→</i><span>KPI</span><i>→</i><span class="end">Outcome</span>
+      </div>
+
+      <div class="callout tip"><div class="label">What you should now be able to do</div>State the seven principles, place an initiative on the maturity arc, name the workstreams it touches, and explain why business architecture precedes application work.</div>
+
+      <div class="pager"><a href="index.html">← Home</a><a class="next" href="methodology.html">02 Methodology →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

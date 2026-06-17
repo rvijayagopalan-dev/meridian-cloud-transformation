@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>02 Methodology · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>02 · Methodology</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/ea_phases.md">Phases (full)</a>
+      <a href="../docs/ea_industry_usecases.md">Industry use cases</a>
+    </nav>
+    <div class="foot">Living guide · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>02 Methodology</b></div>
+      <div class="eyebrow">Module 02 · Lifecycle &amp; execution</div>
+      <h2 style="margin-top:6px">Methodology</h2>
+      <p class="lead">The execution model that prevents the two classic failures: big-bang cutovers and "data migration last." Ten phases, each with a clear deliverable and exit criteria.</p>
+
+      <h3>The Phase 0–9 lifecycle</h3>
+      <ol class="steps">
+        <li><b>Phase 0 — Strategy, Vision &amp; Business Alignment</b><span class="muted">Deliverable: Business Case, Charter, Executive Roadmap. Exit: funding secured, sponsorship 100%.</span></li>
+        <li><b>Phase 1 — Portfolio Discovery &amp; Assessment</b><span class="muted">Inventory, dependency graph, technical-debt heatmap, cloud-readiness scorecard. Most enterprises don't actually know what they own.</span></li>
+        <li><b>Phase 2 — Rationalization &amp; Strategy Selection</b><span class="muted">Apply the 8R framework; produce the rationalization matrix and migration waves.</span></li>
+        <li><b>Phase 3 — Architecture Decision Framework</b><span class="muted">Target-state, reference, security, data, and AI architectures. ARB approval required.</span></li>
+        <li><b>Phase 4 — Platform Foundation</b><span class="muted">Build the landing zone and shared services <em>before</em> moving applications.</span></li>
+        <li><b>Phase 5 — Migration Factory</b><span class="muted">Industrialize migration in waves: assessment → planning → migration → validation → cutover.</span></li>
+        <li><b>Phase 6 — Modernization Factory</b><span class="muted">Transform apps: microservices, APIs, event-driven, data platform, RAG/agents.</span></li>
+        <li><b>Phase 7 — Validation &amp; Cutover</b><span class="muted">Functional, security, performance, DR, compliance. Exit: business sign-off + all gates green.</span></li>
+        <li><b>Phase 8 — Operations &amp; Optimization</b><span class="muted">SRE + Platform Engineering + FinOps + Governance. Modernization isn't done at cutover.</span></li>
+        <li><b>Phase 9 — Continuous Innovation</b><span class="muted">The phase everyone skips — evolve toward data products and the AI-native enterprise.</span></li>
+      </ol>
+
+      <h3>The 8R rationalization framework</h3>
+      <p>Every application gets exactly one strategy. Memorize the eight and the value-vs-health logic for choosing.</p>
+      <table>
+        <tr><th>Strategy</th><th>Use when</th></tr>
+        <tr><td><b>Retain</b></td><td>Still fit for purpose; no cloud value yet.</td></tr>
+        <tr><td><b>Retire</b></td><td>Low value, redundant — remove it.</td></tr>
+        <tr><td><b>Rehost</b></td><td>Lift &amp; shift — data-center exit, time pressure (preserves debt).</td></tr>
+        <tr><td><b>Replatform</b></td><td>Optimize (e.g. containers/GKE) for quick wins.</td></tr>
+        <tr><td><b>Refactor</b></td><td>Cloud-native for agility and scale.</td></tr>
+        <tr><td><b>Rearchitect</b></td><td>Major redesign for new requirements.</td></tr>
+        <tr><td><b>Rebuild</b></td><td>Rewrite from scratch.</td></tr>
+        <tr><td><b>Replace</b></td><td>Commodity capability → SaaS.</td></tr>
+      </table>
+      <div class="callout note"><div class="label">The decision model</div>Plot each app on <b>business value × technical health</b>. High value / low health → Refactor or Rearchitect. High value / high health → invest or Rehost. Low value → Retire or Replace. Always weigh cost, risk, compliance, skills, and timeline alongside.</div>
+      <div class="callout warn"><div class="label">Don't rationalize blind</div>An 8R recommendation requires four assessments first: business criticality, technical debt, cloud readiness, and AI readiness. Without them you're guessing.</div>
+
+      <h3>Migration in waves — never big-bang</h3>
+      <div class="arc">
+        <span>Wave 1 · Low risk</span><i>→</i><span>Wave 2 · Medium risk</span><i>→</i><span class="end">Wave 3 · Critical systems</span>
+      </div>
+      <p>Each wave honors the dependency graph — never migrate an app before its hard upstream dependencies — and ships with a runbook, a cutover plan, and a tested rollback plan.</p>
+
+      <h3>Deliverable by phase (quick reference)</h3>
+      <table>
+        <tr><th>Phase</th><th>Primary deliverable</th></tr>
+        <tr><td>Strategy</td><td>Business Case</td></tr>
+        <tr><td>Discovery</td><td>Portfolio Inventory + dependency graph</td></tr>
+        <tr><td>Rationalization</td><td>8R Matrix + migration waves</td></tr>
+        <tr><td>Architecture</td><td>Target-State Blueprint + ADRs</td></tr>
+        <tr><td>Platform</td><td>Landing Zone</td></tr>
+        <tr><td>Migration/Modernization</td><td>Runbooks → cloud-native apps</td></tr>
+        <tr><td>Validation</td><td>Production-readiness go/no-go</td></tr>
+        <tr><td>Operations</td><td>Operating model (SRE/FinOps)</td></tr>
+        <tr><td>Innovation</td><td>AI-native roadmap</td></tr>
+      </table>
+
+      <div class="callout tip"><div class="label">What you should now be able to do</div>Walk an initiative through the ten phases, pick an 8R strategy with justification, and sequence apps into dependency-aware waves with rollback.</div>
+
+      <div class="pager"><a href="foundations.html">← 01 Foundations</a><a class="next" href="architecture.html">03 Architecture →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

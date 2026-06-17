@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05 Agentic Operating Model · Transformation Academy</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>05 · Agentic Operating Model</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Academy</b></div>
+    <div class="tag">Curriculum</div>
+    <nav class="nav">
+      <a href="index.html"><span class="num">00</span> Home</a>
+      <a href="foundations.html"><span class="num">01</span> Foundations</a>
+      <a href="methodology.html"><span class="num">02</span> Methodology</a>
+      <a href="architecture.html"><span class="num">03</span> Architecture</a>
+      <a href="governance.html"><span class="num">04</span> Governance &amp; Risk</a>
+      <a href="agentic.html"><span class="num">05</span> Agentic Operating Model</a>
+      <a href="playbook.html"><span class="num">06</span> Practitioner Playbook</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../docs/AGENTS.md">Agent Roster</a>
+      <a href="../.claude/agents/README.md">Agent Definitions</a>
+      <a href="../docs/example_walkthrough.md">Worked Example</a>
+      <a href="../docs/mcp_tool_bindings.md">MCP Bindings</a>
+    </nav>
+    <div class="foot">Living guide · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <div class="crumb">Academy → <b>05 Agentic Operating Model</b></div>
+      <div class="eyebrow">Module 05 · How the work gets done</div>
+      <h2 style="margin-top:6px">Agentic Operating Model</h2>
+      <p class="lead">The program is delivered by a 46-agent system — the "Enterprise Brain / Agent Mesh." You don't need to memorize all 46; you need the two tiers, the control flow, and the gates.</p>
+
+      <h3>Two tiers</h3>
+      <div class="grid cols-2">
+        <div class="card"><div class="kicker">Tier 1 · Enablement</div><h3>The agent "operating system"</h3><p>How agents think, coordinate, and stay safe: Planner, Critic, Verifier, Consensus, Knowledge/RAG, Memory, Ontology, Registry, Model Router, Policy/Guardrail, Human-in-the-Loop, Observability.</p></div>
+        <div class="card"><div class="kicker">Tier 2 · Domain</div><h3>The program work</h3><p>What the program does: discovery, the four assessments, 8R, architecture, platform build (×7), migration, FinOps, SRE, compliance, change, scorecard.</p></div>
+      </div>
+
+      <h3>The eight foundation agents</h3>
+      <p>Before any domain agent is reliable, eight enablement agents must exist — the multi-agent OS.</p>
+      <div class="tags">
+        <span class="t">Planner</span><span class="t">Knowledge/RAG</span><span class="t">Memory</span><span class="t">Agent Registry</span>
+        <span class="t">Model Router</span><span class="t">Policy/Guardrail</span><span class="t">Human-in-the-Loop</span><span class="t">Observability</span>
+      </div>
+
+      <h3>The Executive → Execution thread</h3>
+      <p>The system's defining property: an unbroken, governed chain from boardroom strategy to provisioned infrastructure — and a loop back to the board.</p>
+      <div class="arc">
+        <span>Strategy</span><i>→</i><span>Business Arch</span><i>→</i><span>Discovery</span><i>→</i><span>4 Assessments</span><i>→</i><span>8R</span><i>→</i><span>Architecture</span><i>→</i><span>ARB</span><i>→</i><span>Build</span><i>→</i><span>Cutover</span><i>→</i><span class="end">Scorecard ↺</span>
+      </div>
+      <div class="callout key"><div class="label">The loop is closed</div>Strategy seeds the objectives → work executes → the OKR/Scorecard agent traces KPIs back to those objectives. That return path is what most real programs lack.</div>
+
+      <h3>How every action stays safe</h3>
+      <ol class="steps">
+        <li><b>Discovery, not hard-wiring</b><span class="muted">Agents find each other via the Registry — the mesh can evolve.</span></li>
+        <li><b>Every model call routes through the Model Router</b><span class="muted">Right model per task; cost and safety enforced centrally.</span></li>
+        <li><b>Every side-effecting action passes Policy/Guardrail</b><span class="muted">Fails closed — if a rule is ambiguous, it denies and explains.</span></li>
+        <li><b>Critical actions pass Human-in-the-Loop</b><span class="muted">Production changes, security exceptions, spend over threshold route to a human and the right governance board.</span></li>
+        <li><b>Everything is traced and costed</b><span class="muted">Observability + cost metering on every call; lineage to the knowledge graph.</span></li>
+      </ol>
+
+      <h3>Design principles you can reuse</h3>
+      <div class="grid cols-2">
+        <div class="card"><p>• <b>Stateless domain agents</b> — durable state lives in Memory + the traceability graph.</p></div>
+        <div class="card"><p>• <b>One owner per capability</b> — no two agents own the same decision.</p></div>
+        <div class="card"><p>• <b>Least-privilege identity</b> per agent (Workload Identity for agents).</p></div>
+        <div class="card"><p>• <b>Canonical schema</b> — agents speak the Ontology's shared message format.</p></div>
+      </div>
+
+      <h3>Running it</h3>
+      <p>The agents are Claude Code / Agent SDK subagent definitions. Drive a real initiative with the <code>/modernize</code> command, which hands a goal to the Transformation Orchestrator. Bind real systems via MCP servers (knowledge graph, Terraform, GCP, BigQuery, GitHub) — see the reference links in the sidebar.</p>
+
+      <div class="callout note"><div class="label">See it work</div>The worked examples trace a Loan Origination modernization and a Customer 360 + RAG build end-to-end, showing each agent's input/output and where the gates fire.</div>
+
+      <div class="callout tip"><div class="label">What you should now be able to do</div>Explain the two tiers, name the eight foundation agents, describe the gate sequence before any production change, and trace an initiative from strategy to scorecard.</div>
+
+      <div class="pager"><a href="governance.html">← 04 Governance &amp; Risk</a><a class="next" href="playbook.html">06 Practitioner Playbook →</a></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
