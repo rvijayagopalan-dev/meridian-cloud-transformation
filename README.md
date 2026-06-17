@@ -6,7 +6,7 @@
 ![Documents](https://img.shields.io/badge/Documents-18-F4B400)
 ![Status](https://img.shields.io/badge/Status-Living%20Reference-success)
 
-> **Version:** 1.11 &nbsp;·&nbsp; **Last updated:** 2026-06-17 &nbsp;·&nbsp; **Status:** Living reference
+> **Version:** 1.12 &nbsp;·&nbsp; **Last updated:** 2026-06-17 &nbsp;·&nbsp; **Status:** Living reference
 
 A knowledge base for **Enterprise Application Modernization & Cloud Transformation**, built around a GCP-centric, vendor-neutral reference architecture. The library spans executive strategy (proposals, RFPs, OKRs), enterprise architecture methodology (phases, ADRs, patterns, guardrails), and platform-architect depth (GCP reference architectures, capability matrices, competency models) — plus the [agent roster](./docs/AGENTS.md) to deliver it as a multi-agent agentic system.
 
@@ -62,6 +62,7 @@ Anchored by an **Enterprise Control Plane** and an **Enterprise Brain** (Knowled
 
 | Resource | Purpose |
 | -------- | ------- |
+| [Transformation Program Planner](./app/index.html) | Client-side app: type a modernization goal, get the Phase 0–9 program (owning agents + gates) and a per-cloud (AWS · Azure · GCP · multi) portability validation. Static counterpart to `/modernize`. See [app/README.md](./app/README.md). |
 | [Transformation Academy](./academy/index.html) | Browser-based living curriculum (6 modules + interactive readiness checklist) for starting projects, referring, and coaching. See [academy/README.md](./academy/README.md). |
 | [Agent Roster](./docs/AGENTS.md) | Domain + enablement agents to deliver this knowledge base as a multi-agent agentic system, with build sequence and design principles. |
 | [Worked Example — Loan Origination](./docs/example_walkthrough.md) | End-to-end trace of the 46-agent system modernizing the Loan Origination platform, with each agent's I/O and gates. |
@@ -106,6 +107,10 @@ Anchored by an **Enterprise Control Plane** and an **Enterprise Brain** (Knowled
 ```text
 cloud-transformation/
 ├── README.md                                              # This index (repo root)
+│
+├── app/                                                   # Client-side Transformation Program Planner
+│   ├── index.html                                           # Query → Phase 0–9 program + per-cloud validation
+│   └── assets/planner.js                                    # Embedded phase/agent/service data + logic
 │
 ├── academy/                                               # Browser-based living curriculum
 │   ├── index.html                                            # Start here
@@ -202,3 +207,4 @@ This is a **living reference** — treat it as versioned architecture content, n
 | 1.9     | 2026-06-17 | Made the flat `.claude/agents/` canonical (Claude Code native, git-portable); `agents/` is now a derived grouped view rebuilt by `agents/regenerate.ps1`. Replaced the junction with real files. |
 | 1.10    | 2026-06-17 | Added the Multi-Cloud Plan of Action (AWS · Azure · GCP) — strategy + roadmap to take the KB and agents tri-cloud. |
 | 1.11    | 2026-06-17 | M0 deliverables: Service Equivalence Map, ADR-051/052 (Multi-Cloud domain), and the `cloud-router` agent (roster now 47). |
+| 1.12    | 2026-06-17 | Added the Transformation Program Planner app (`app/`) — query → Phase 0–9 program with agents/gates + per-cloud (AWS · Azure · GCP · multi) portability validation. |

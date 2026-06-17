@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transformation Program Planner</title>
+<meta name="description" content="Takes a modernization query and outputs the Phase 0–9 transformation program with owning agents and gates, then validates the workload for any cloud (AWS · Azure · GCP)." />
+<link rel="stylesheet" href="../academy/assets/styles.css" />
+<style>
+  /* App-specific additions on top of the Academy design system */
+  .qbox { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); }
+  .qbox textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:14px; font-family:var(--sans); font-size:15px; resize:vertical; min-height:80px; color:var(--ink); }
+  .qbox textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .qrow { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:14px; }
+  .clouds { display:flex; gap:8px; flex-wrap:wrap; }
+  .clouds label { border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13px; font-weight:600; cursor:pointer; background:#fff; color:var(--ink-2); }
+  .clouds input { position:absolute; opacity:0; }
+  .clouds input:checked + span { color:var(--accent); }
+  .clouds label:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:11px 22px; font-size:15px; font-weight:700; cursor:pointer; }
+  .btn:hover { filter:brightness(.95); }
+  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--line); }
+  .examples { margin-top:14px; font-size:13px; color:var(--muted); }
+  .examples button { background:var(--accent-soft); color:var(--accent); border:none; border-radius:7px; padding:5px 10px; font-size:12.5px; font-weight:600; cursor:pointer; margin:3px 4px 0 0; }
+  .steps.program li.hot::before { background:var(--green); }
+  .steps.program li.hot > b { color:var(--green); }
+  #results { display:none; }
+  .hint { font-size:12.5px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="topbar"><button data-nav-toggle aria-label="Menu">☰</button><b>Transformation Planner</b></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CM</div><b>Transformation<br>Planner</b></div>
+    <div class="tag">App</div>
+    <nav class="nav">
+      <a href="index.html" class="active"><span class="num">▸</span> Program Planner</a>
+    </nav>
+    <div class="tag">Reference</div>
+    <nav class="nav">
+      <a href="../academy/index.html">Transformation Academy</a>
+      <a href="../README.md">Knowledge Base</a>
+      <a href="../docs/AGENTS.md">Agent Roster</a>
+      <a href="../docs/ea_phases.md">Phase 0–9 Lifecycle</a>
+      <a href="../docs/multicloud_service_equivalence.md">Service Equivalence Map</a>
+    </nav>
+    <div class="foot">Deterministic, client-side.<br>Mirrors the <code>planner</code> + <code>cloud-router</code> agents.<br>For a live multi-agent run use <code>/modernize</code>.</div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="inner">
+        <div class="eyebrow" style="color:#9fc0ff">Plan · Validate · Any cloud</div>
+        <h1>Describe the goal. Get the program.</h1>
+        <p>Type a modernization request and this returns the full <b>Phase 0–9 transformation program</b> — owning agents, deliverables, and governance gates — then validates the workload against <b>AWS, Azure, GCP, or a multi-cloud</b> target using the service-equivalence map.</p>
+        <div class="pills">
+          <span class="pill">Phase 0–9 lifecycle</span>
+          <span class="pill">8R strategy hint</span>
+          <span class="pill">Portability tiers T0/T1/T2</span>
+          <span class="pill">Landing-zone parity</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <div class="qbox">
+        <label for="q"><b>Your transformation goal</b></label>
+        <div class="hint">e.g. a workload + drivers + any named technologies. Ctrl/⌘+Enter to run.</div>
+        <textarea id="q" placeholder="Modernize the Loan Origination platform — exit the data center, refactor the monolith into microservices on Kubernetes, add a RAG assistant, keep Postgres and Kafka."></textarea>
+        <div class="qrow">
+          <div class="clouds" role="radiogroup" aria-label="Target cloud">
+            <label><input type="radio" name="cloud" value="gcp" checked><span>GCP</span></label>
+            <label><input type="radio" name="cloud" value="aws"><span>AWS</span></label>
+            <label><input type="radio" name="cloud" value="azure"><span>Azure</span></label>
+            <label><input type="radio" name="cloud" value="multi"><span>Multi-cloud</span></label>
+          </div>
+          <button class="btn" id="go" style="margin-left:auto">Generate program →</button>
+        </div>
+        <div class="examples">
+          Try:
+          <button data-example="Migrate our on-prem .NET billing app and SQL Server to the cloud to exit the data center by year end.">Data-center exit</button>
+          <button data-example="Rearchitect the customer 360 data platform — build a lakehouse with BigQuery and a RAG assistant using vector search and Vertex AI.">Data + AI platform</button>
+          <button data-example="Replace the legacy CRM monolith with microservices on Kubernetes, API-first, with zero-trust security and PCI compliance.">Refactor + compliance</button>
+          <button data-example="Reduce cloud cost and technical debt across the application portfolio; rightsize and consolidate.">Cost + tech debt</button>
+        </div>
+      </div>
+
+      <div id="results">
+        <div class="content" style="padding:0; max-width:none">
+          <div id="summary" style="margin-top:36px"></div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:36px">
+            <h2 style="margin:0">Transformation program</h2>
+            <button class="btn ghost" id="copyBtn">Copy plan as Markdown</button>
+          </div>
+          <p class="lead" style="margin-top:6px">The orchestrator drives these in dependency order; phases flagged <span class="t g">priority</span> map to your detected drivers. Gates must clear before the dependent phase proceeds.</p>
+          <div id="program"></div>
+
+          <h2>Cloud validation</h2>
+          <p class="lead" style="margin-top:6px">Each capability mapped to your target cloud with its portability tier and the open alternative — the <code>cloud-router</code> agent's placement logic, run statically.</p>
+          <div id="validation"></div>
+
+          <div class="callout note" style="margin-top:28px">
+            <div class="label">This is a planning aid, not the run</div>
+            It deterministically derives the program and placement from the knowledge base. To actually execute — with live discovery, real assessments, ARB review, and human approval gates — invoke <code>/modernize "&lt;your goal&gt;"</code>, which hands off to the <code>transformation-orchestrator</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="pager"><span></span><a class="next" href="../academy/methodology.html">Learn the lifecycle: 02 Methodology →</a></div>
+    </div>
+  </main>
+</div>
+<script src="../academy/assets/app.js"></script>
+<script src="assets/planner.js"></script>
+</body>
+</html>
