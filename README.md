@@ -202,5 +202,3 @@ This is a **living reference** — treat it as versioned architecture content, n
 | 1.9     | 2026-06-17 | Made the flat `.claude/agents/` canonical (Claude Code native, git-portable); `agents/` is now a derived grouped view rebuilt by `agents/regenerate.ps1`. Replaced the junction with real files. |
 | 1.10    | 2026-06-17 | Added the Multi-Cloud Plan of Action (AWS · Azure · GCP) — strategy + roadmap to take the KB and agents tri-cloud. |
 | 1.11    | 2026-06-17 | M0 deliverables: Service Equivalence Map, ADR-051/052 (Multi-Cloud domain), and the `cloud-router` agent (roster now 47). |
-#   m e r i d i a n - c l o u d - t r a n s f o r m a t i o n  
- 
